@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * mad studio — Dual-Theme Monochrome Token System
+ * Zero external font CDN calls to preserve strict zero-egress runtime guarantees.
+ * Local bundled .woff2 font packages are tracked in Stage 4 APK packaging.
+ */
+:root {
+  --font-display: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", "Avenir", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Editorial Paper (Light Mode Option 2) */
+  --surface-shell: #FBF9F5;
+  --surface-panel: #F2EEE7;
+  --surface-elevated: #FFFFFF;
+  --surface-canvas: #FFFFFF;
+  --surface-canvas-grid: rgba(28, 25, 23, 0.08);
+  --surface-canvas-minor: rgba(28, 25, 23, 0.035);
+  --surface-hover: #EAE5DC;
+
+  --border-hairline: #DDD7CD;
+  --border-strong: #C5BEB2;
+
+  --ink-primary: #1C1917;
+  --ink-secondary: #57534E;
+  --ink-muted: #78716C;
+  --ink-inverse: #FBF9F5;
+
+  --canvas-ink: #1C1917;
+  --canvas-ink-muted: #57534E;
+  --canvas-ink-faint: #A8A29E;
+
+  --accent-primary: #1C1917;
+  --accent-primary-hover: #292524;
+  --accent-primary-ink: #FBF9F5;
+
+  /* Semantic signals (always paired with explicit text labels) */
+  --signal-safe: #1F6E4A;
+  --signal-safe-bg: rgba(31, 110, 74, 0.09);
+  --signal-caution: #8C5A10;
+  --signal-caution-bg: rgba(140, 90, 16, 0.09);
+  --signal-blocked: #9B2C2C;
+  --signal-blocked-bg: rgba(155, 44, 44, 0.09);
+}
+
+.dark {
+  /* Charcoal Atelier (Default Option 1 — matte charcoal shell + off-white drafting canvas) */
+  --surface-shell: #161615;
+  --surface-panel: #1E1E1C;
+  --surface-elevated: #242320;
+  --surface-canvas: #F7F5F0;
+  --surface-canvas-grid: rgba(28, 25, 23, 0.09);
+  --surface-canvas-minor: rgba(28, 25, 23, 0.038);
+  --surface-hover: #292825;
+
+  --border-hairline: #2E2D2A;
+  --border-strong: #41403B;
+
+  --ink-primary: #F4F1EC;
+  --ink-secondary: #C6C1B8;
+  --ink-muted: #98938A;
+  --ink-inverse: #161615;
+
+  /* Drafting sheet stays off-white with crisp dark ink in Charcoal Atelier */
+  --canvas-ink: #1C1917;
+  --canvas-ink-muted: #57534E;
+  --canvas-ink-faint: #A8A29E;
+
+  --accent-primary: #F4F1EC;
+  --accent-primary-hover: #E5E0D8;
+  --accent-primary-ink: #161615;
+
+  --signal-safe: #6CC497;
+  --signal-safe-bg: rgba(108, 196, 151, 0.12);
+  --signal-caution: #E5B267;
+  --signal-caution-bg: rgba(229, 178, 103, 0.12);
+  --signal-blocked: #E88282;
+  --signal-blocked-bg: rgba(232, 130, 130, 0.12);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--surface-shell);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+  }
+}
+
+.drafting-grid {
+  background-color: var(--surface-canvas);
+  background-image:
+    linear-gradient(to right, var(--surface-canvas-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-canvas-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--surface-canvas-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-canvas-minor) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+}
+
+.drafting-plain {
+  background-color: var(--surface-canvas);
+}
+
+.studio-transition {
+  transition-property: opacity, transform, background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-transition,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

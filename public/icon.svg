@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#171615" />
+  <rect x="44" y="44" width="424" height="424" fill="none" stroke="#F4F1EA" stroke-width="6" opacity="0.28" />
+  <path
+    d="M138 358V154L256 268L374 154V358"
+    fill="none"
+    stroke="#F4F1EA"
+    stroke-width="34"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <line x1="118" y1="358" x2="394" y2="358" stroke="#F4F1EA" stroke-width="10" opacity="0.45" />
+</svg>

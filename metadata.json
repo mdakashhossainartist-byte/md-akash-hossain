@@ -1,0 +1,6 @@
+{
+  "name": "mad studio",
+  "description": "Zero-trust, strictly local-only fashion design and tech-pack studio with atomic persistence, quarantine isolation, and a Capacitor Android APK specification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

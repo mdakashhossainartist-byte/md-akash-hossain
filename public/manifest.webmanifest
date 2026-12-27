@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "mad studio",
+  "short_name": "mad studio",
+  "description": "Zero-trust offline fashion design & tech-pack studio with parametric garment CAD and photo-to-flat-drawing tracer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#171615",
+  "theme_color": "#171615",
+  "categories": ["design", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
